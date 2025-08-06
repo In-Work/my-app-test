@@ -1,4 +1,5 @@
 import React from "react";
+import Items from "./Items";
 
 class Colection extends React.Component {
   constructor(props) {
@@ -15,30 +16,14 @@ class Colection extends React.Component {
     };
   }
 
-  componentDidMount() {}
-  componentDidUpdate() {}
-  componentWillUnmount() {}
+  cb = (id) => {
+    this.setState((prevState) => ({
+      items: prevState.items.filter((i) => i.id !== id),
+    }));
+  };
 
   render() {
-    return (
-      <div>
-        {this.state.items.map((item) => (
-          <div key={item.id}>
-            <span>{item.name} </span>
-            <button
-              onClick={() =>
-                this.setState((prevState) => ({
-                  items: prevState.items.filter((i) => i.id !== item.id),
-                }))
-              }
-              style={{ color: "red" }}
-            >
-              x
-            </button>
-          </div>
-        ))}
-      </div>
-    );
+    return <Items items={this.state.items} cb={this.cb} />;
   }
 }
 export default Colection;

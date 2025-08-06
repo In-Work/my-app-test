@@ -1,12 +1,8 @@
 import "./App.css";
-import Colection from "./Colection";
+import EmailForm from "./EmailForm/EmailForm.js";
 
 const App = () => {
-  return (
-    <>
-      <Colection />
-    </>
-  );
+  return <EmailForm />;
 };
 
 export default App;
